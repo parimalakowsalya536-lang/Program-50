@@ -1,0 +1,21 @@
+class Solution:
+    def maxMeetings(self, start, end):
+        n = len(start)
+        # Create a list of pairs (start, end)
+        meetings = []
+        for i in range(n):
+            meetings.append((start[i], end[i]))
+            
+        # Sort meetings based on their end times
+        meetings.sort(key=lambda x: x[1])
+        
+        count = 0
+        last_end_time = -1
+        
+        for i in range(n):
+            # If current meeting starts after the last meeting ended
+            if meetings[i][0] > last_end_time:
+                count += 1
+                last_end_time = meetings[i][1]
+                
+        return count
